@@ -5,9 +5,12 @@ TLDR: disable auto-discovery, specify connection settings of specific service.
 1. Add the following section into `pgscv.yaml`. Services section disables auto-discovery and tells pgSCV to collect metrics from services specified in this section. Take a look on `conninfo` string - this is [standard](https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-CONNSTRING) libpq keyword/value formatted string.
 ```
 services:
-  - service_type: "postgres"
+  "postgres:5432"
+    service_type: "postgres"
     conninfo: "host=127.0.0.1 port=5432 dbname=postgres user=postgres"
 ```
+
+Tag `postgres:5432` is considered as unique ID and will be attached as a `service_id` label to each metric. Hence it is possible to collect metrics from hosts where pgSCV cannot be installed, e.g. Windows hosts or Amazon RDS and so on.
 
 2. Restart pgSCV.
 ```
