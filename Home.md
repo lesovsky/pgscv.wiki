@@ -2,10 +2,20 @@
 
 This wiki is a collection of guides, tutorials, and other documents related to pgSCV.
 
-#### Content
-
+#### Introduction
 - [Getting started](https://github.com/weaponry/pgscv/wiki/Getting-started)
-- [Collecting-metrics-from-exact-services](https://github.com/weaponry/pgscv/wiki/Collecting-metrics-from-exact-services)
+- [Configuration settings reference](https://github.com/weaponry/pgscv/wiki/Configuration-settings-reference)
+- [Setup on Ubuntu 20.04 for Weaponry users](https://github.com/weaponry/pgscv/wiki/Setup-for-Weaponry-users)
+- [Setup on Ubuntu 20.04 for regular users](https://github.com/weaponry/pgscv/wiki/Setup-for-regular-users)
+
+#### Advanced
+- [Collectors](https://github.com/weaponry/pgscv/wiki/Collectors)
+- [Security considerations](https://github.com/weaponry/pgscv/wiki/Security-cosiderations)
+- [Troubleshooting](https://github.com/weaponry/pgscv/wiki/Troubleshooting)
+
+#### Features
+- [Collecting metrics from exact services](https://github.com/weaponry/pgscv/wiki/Collecting-metrics-from-exact-services)
+- [Bootstrap and Uninstall](https://github.com/weaponry/pgscv/wiki/Bootstrap-and-uninstall)
 - [pgSCV auto-update](https://github.com/weaponry/pgscv/wiki/pgSCV-auto-update)
 - [Disabling collectors](https://github.com/weaponry/pgscv/wiki/Disabling-collectors)
 - [Setting up filters](https://github.com/weaponry/pgscv/wiki/Setting-up-filters)
