@@ -10,7 +10,7 @@ This wiki is a collection of guides, tutorials, and other documents related to p
 
 #### Advanced
 - [Collectors](https://github.com/weaponry/pgscv/wiki/Collectors)
-- [Security considerations](https://github.com/weaponry/pgscv/wiki/Security-cosiderations)
+- [Security considerations](https://github.com/weaponry/pgscv/wiki/Security-considerations)
 - [Troubleshooting](https://github.com/weaponry/pgscv/wiki/Troubleshooting)
 
 #### Features
