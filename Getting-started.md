@@ -35,5 +35,6 @@ You should see no error. After startup pgSCV discovers running services on the h
 curl -s 127.0.0.1:9890/metrics
 ```
 
+You should see metrics in Prometheus format.
 
 
