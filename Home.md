@@ -6,3 +6,4 @@ This wiki is a collection of guides, tutorials, and other documents related to p
 
 - [Getting started](./Getting-started.md)
 - [Collecting-metrics-from-exact-services](./Collecting-metrics-from-exact-services.md)
+- [pgSCV auto-update](./pgSCV-auto-update.md)
