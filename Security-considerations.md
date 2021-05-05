@@ -23,7 +23,11 @@ For collecting metrics and auto-discovery pgSCV requires some kind of privileges
 - user specified in `stats_users` of `pgbouncer.ini` is sufficient to read all necessary stats.
 
 **Auto-update procedure**
-pgSCV can check new releases on Github releases page, when new version is available, pgSCV can automatically fetch it and
-upgrade itself. This is recommended for Weaponry users for automatically delivering new features. The main issue here, pgSCV
-requires to be running with `root` privileges - this need to properly restart systemd service during upgrade. If security
-policy restrict to run pgSCV with `root` privileges, auto-update should be disabled at `bootstrap` or in `pgscv.yaml`.
+pgSCV can check new releases on Github releases page, when new version is available, pgSCV can automatically fetch it and upgrade itself. This is recommended for Weaponry users for automatically delivering new features.
+
+The main issue here, pgSCV requires root privileges for restarting systemd service during upgrade. Before executing `systemctl restart pgscv`, pgSCV checks its user UID - if it is `0` (root) it executes restart as is. If it is greater than 0, it tries to restart using `sudo`. In such scenario `sudoers` should be adjusted:
+```
+postgres   ALL=(ALL:ALL) NOPASSWD: /usr/bin/systemctl restart pgscv.service
+```
+
+If security policy restrict to run pgSCV with `root` or `sudo` privileges, auto-update should be disabled at `bootstrap` or in `pgscv.yaml`.
