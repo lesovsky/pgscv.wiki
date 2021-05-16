@@ -1,6 +1,6 @@
 ### Configuring user-defined metrics.
 
-**TLDR:** Configure collecting of new metrics based on user configuration.
+**TLDR:** Configure collecting of new metrics based on user YAML configuration.
 
 pgSCV has a lot of builtin metrics, but sometimes user needs to collect extra metrics specific to its infrastructure or business requirements. In addition to builtin metrics, it is possible to collect *user-defined metrics*.
 
@@ -50,6 +50,10 @@ Now describe all statements and their role in configuration.
 12. It is important: `value` and `labeled_values` can't be used together.
 13. `labels` - list of column names (or aliases) from SQL query which contain label values.
 14. `description` - metric description.
+
+Notes:
+- User-defined metrics allowed only in `postgres/custom` collector. All other collectors ignore `subsystems` settings.
+- Avoid using user-defined metrics with the same names as builtin metrics. These collisions are untracked and lead to duplicate errors during metrics update. In case of such collisions, errors are reported to the stdout.
 
 #### Metric without labels.
 In this example, count number of databases in the cluster.

@@ -42,6 +42,7 @@ Index of content:
 | postgres/settings | `pg_show_all_settings()` | current settings | |
 | postgres/storage | DATADIR paths | data files/directories usage stats | \>= Postgres 10 |
 | postgres/tables | `pg_stat_user_tables`, `pg_statio_user_tables` | tables usage and IO stats | |
+| postgres/custom |  | user-defined metrics based on SQL queries | |
 
 ### Pgbouncer collectors
 | Collector | Datasource | Description |
