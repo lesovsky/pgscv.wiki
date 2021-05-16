@@ -15,6 +15,7 @@ This wiki is a collection of guides, tutorials, and other documents related to p
 
 #### Features
 - [Collecting metrics from exact services](https://github.com/weaponry/pgscv/wiki/Collecting-metrics-from-exact-services)
+- [Configuring user-defined metrics](https://github.com/weaponry/pgscv/wiki/Configuring-user-defined-metrics)
 - [Bootstrap and Uninstall](https://github.com/weaponry/pgscv/wiki/Bootstrap-and-uninstall)
 - [pgSCV auto-update](https://github.com/weaponry/pgscv/wiki/pgSCV-auto-update)
 - [Disabling collectors](https://github.com/weaponry/pgscv/wiki/Disabling-collectors)
