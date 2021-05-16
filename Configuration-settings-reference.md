@@ -51,6 +51,20 @@ used.
 
 - **disable_collectors**: list of [collectors](https://github.com/weaponry/pgscv/wiki/Collectors) which should be disabled. Default value: [] (all collectors are enabled).
 
+
+- **collectors**: per-collectors settings. Each entry is a name of collector. Main purpose of collectors is configuring user-defined metrics.
+    - **subsystems**: per-subsystems settings. Each entry defines exact subsystem.
+        - **databases**: defines regular expression for databases where user-defined metrics should be collected
+        - **query**: defines query used for getting metrics data
+        - **metrics**: list of user metrics should be collected from queried data
+          - **name**: metric name
+          - **usage**: type of metric: GAUGE or COUNTER
+          - **value**: name of column with metric value
+          - **labeled_values**: name of label and names of columns with metric values
+          - **labels**: list of columns names with label values
+          - **description**: metric description
+
+
 #### YAML Configuration file example
 Complete YAML configuration file example:
 ```
@@ -78,4 +92,30 @@ filters:
     exclude: "docker|virbr"
   filesystem/fstype:
     include: "^(ext3|ext4|xfs|btrfs)$"
+collectors:
+  postgres/custom:
+    subsystems:
+      activity:
+        query: "select datname as database,xact_commit,xact_rollback,blks_read as read,blks_write as write from pg_stat_database"
+        metrics:
+          - name: xact_commit_total
+            usage: COUNTER
+            labels:
+              - database
+            value: xact_commit
+            description: "Total number of transactions had been committed by each database."
+          - name: "blocks_total"
+            usage: COUNTER
+            labels:
+              - database
+            labeled_values:
+              access: [ "read", "write" ]
+            description: "Total number of blocks had been processed by each database."
+      bgwriter:
+        query: "select maxwritten_clean from pg_stat_bgwriter"
+        metrics:
+          - name: "maxwritten_clean_total"
+            usage: COUNTER
+            value: maxwritten_clean
+            description: "Total number of times bgwriter have to be paused."
 ```
