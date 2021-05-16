@@ -83,6 +83,8 @@ The resulting metric is:
 postgres_databases_total 11
 ```
 
+The diagram shows how YAML configuration, SQL data and metric are connected to each other.
+
 [[https://github.com/weaponry/pgscv/wiki/images/user-defined-metric-no-labels.png|alt=user-defined-metric-no-labels]]
 
 #### Metric with labels.
@@ -123,6 +125,10 @@ postgres_databases_total{template="false"} 9
 postgres_databases_total{template="true"} 2
 ```
 
+The diagram shows how YAML configuration, SQL data and metric are connected to each other.
+
+[[https://github.com/weaponry/pgscv/wiki/images/user-defined-metric-with-labels.png|alt=user-defined-metric-with-labels]]
+
 #### Metric with labeled values
 In this example we have a query with columns which names should be used as label values, and columns' values should be used as metric values. 
 ```
@@ -157,3 +163,7 @@ postgres_table_tuples_total{relname="pgbench_accounts",tuples="n_tup_del"} 4582
 postgres_table_tuples_total{relname="pgbench_accounts",tuples="n_tup_ins"} 7856
 postgres_table_tuples_total{relname="pgbench_accounts",tuples="n_tup_upd"} 847055
 ```
+
+The diagram shows how YAML configuration, SQL data and metric are connected to each other.
+
+[[https://github.com/weaponry/pgscv/wiki/images/user-defined-metric-labeled-values.png|alt=user-defined-metric-labeled-values]]
