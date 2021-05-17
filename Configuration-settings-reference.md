@@ -1,4 +1,4 @@
-### Configuration settings reference
+### Configuration settings reference.
 
 pgSCV configuration settings are defined in YAML configuration file. It is recommended to store configuration in `/etc/pgscv.yaml`. Location of the configuration file could be specified
 at startup using `--config-file` option. pgSCV can run without configuration file, in this case default values will be
@@ -37,6 +37,9 @@ used.
     - **pgbouncer_password**: password for connecting to services which are identified as Pgbouncer. Default value: "".
 
 
+- **databases**: regular expression which defines databases from which builtin metrics should be collected. This option is not propagated on user-defined metrics specified in `collector` settings.
+
+
 - **filters**: per-collector filtering rules for including or excluding specific collector objects. Exclude rules has
   higher priority over include rules.
     - **collector_name/label_name**: exact name of [collector](https://github.com/weaponry/pgscv/wiki/Collectors).
@@ -54,7 +57,7 @@ used.
 
 - **collectors**: per-collectors settings. Each entry is a name of collector. Main purpose of collectors is configuring user-defined metrics.
     - **subsystems**: per-subsystems settings. Each entry defines exact subsystem.
-        - **databases**: defines regular expression for databases where user-defined metrics should be collected
+        - **databases**: defines regular expression for databases where user-defined metrics of this subsystem should be collected
         - **query**: defines query used for getting metrics data
         - **metrics**: list of user metrics should be collected from queried data
           - **name**: metric name
@@ -85,6 +88,7 @@ defaults:
     postgres_password: "supersecret"
     pgbouncer_username: "monitoring"
     pgbouncer_password: "supersecret"
+databases: "^(a-z_)+_prod$"
 filters:
   diskstats/device:
     exclude: "^(ram|loop|fd|sr|(h|s|v|xv)d[a-z]|nvme\d+n\d+p)\d+$"
