@@ -19,5 +19,5 @@ This wiki is a collection of guides, tutorials, and other documents related to p
 - [Bootstrap and Uninstall](https://github.com/weaponry/pgscv/wiki/Bootstrap-and-uninstall)
 - [pgSCV auto-update](https://github.com/weaponry/pgscv/wiki/pgSCV-auto-update)
 - [Disabling collectors](https://github.com/weaponry/pgscv/wiki/Disabling-collectors)
-- [Configuring collecting metrics from specific databases](https://github.com/weaponry/pgscv/wiki/Configuring-collecting-from-specific-databases.md)
+- [Configuring collecting metrics from specific databases](https://github.com/weaponry/pgscv/wiki/Configuring-collecting-from-specific-databases)
 - [Setting up filters](https://github.com/weaponry/pgscv/wiki/Setting-up-filters)
