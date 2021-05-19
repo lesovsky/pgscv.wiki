@@ -19,7 +19,7 @@ used.
 - **send_metrics_url**: URL of the remote service where collected metrics should be sent. Default value: "" (disabled).
 
 
-- **api_key**: API key for accessing to Weaponry service. Default value: "". *Needed only for Weaponry clients.*
+- **api_key**: API key for accessing to Weaponry service. Default value: "". *only for Weaponry users.*
 
 
 - **services**: dictionary of services to which pgSCV should connect and monitor. Defining `services` automatically disables

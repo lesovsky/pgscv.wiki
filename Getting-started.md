@@ -2,16 +2,16 @@
 
 TLDR: download and run pgSCV, scrape metrics with cURL.
 
-1. Go to [releases](https://github.com/weaponry/pgscv/releases) page and select latest release, for example v0.4.22. Copy url of `.tar.gz` archive from assets section.
+1. Go to [releases](https://github.com/weaponry/pgscv/releases) page and select latest release, for example v0.4.23. Copy url of `.tar.gz` archive from assets section.
 
 2. Go to the server and download archive using cURL utility.
 ```
-curl -O -L https://github.com/weaponry/pgscv/releases/download/v0.4.22/pgscv_0.4.22_linux_amd64.tar.gz
+curl -O -L https://github.com/weaponry/pgscv/releases/download/v0.4.23/pgscv_0.4.23_linux_amd64.tar.gz
 ```
 
 3. Unpack the archive.
 ```
-tar xvzf pgscv_0.4.22_linux_amd64.tar.gz
+tar xvzf pgscv_0.4.23_linux_amd64.tar.gz
 ```
 
 4. Create config file where you need to specify default credentials for connecting to Postgres.
