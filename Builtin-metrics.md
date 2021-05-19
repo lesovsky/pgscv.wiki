@@ -6,7 +6,7 @@ Basically, the same list could be requested from pgSCV `/metrics` endpoint.
 
 ---
 
-- PostgreSQL
+- PostgreSQL:
     - [Activity](#postgresql-activity)
     - [WAL Archiver](#postgresql-wal-archiver)
     - [Checkpointer and Background Writer](#postgresql-checkpointer-and-background-writer)
@@ -24,7 +24,7 @@ Basically, the same list could be requested from pgSCV `/metrics` endpoint.
 
 - [Pgbouncer](#pgbouncer)
 
-- System
+- System:
     - [CPU](#cpu)
     - [Disk](#disk)
     - [Filesystems](#filesystems)
@@ -157,6 +157,22 @@ Basically, the same list could be requested from pgSCV `/metrics` endpoint.
 - `postgres_table_tuples_modified_total` Estimated total number of modified tuples in the table since last vacuum.
 - `postgres_table_tuples_updated_total` Total number of tuples (rows) have been updated in the table (including HOT).
 
+---
+
+#### Pgbouncer
+- `pgbouncer_pool_connections_in_flight` The total number of connections established by each state.
+- `pgbouncer_pool_max_wait_seconds` Total time the first (oldest) client in the queue has waited, in seconds.
+- `pgbouncer_client_connections_in_flight` The total number of client connections established by source address.
+- `pgbouncer_service_database_pool_size` Maximum size of pools for the database.
+- `pgbouncer_service_database_settings_info` Labeled information about Pgbouncer's per-database configuration settings.
+- `pgbouncer_service_settings_info` Labeled information about Pgbouncer configuration settings.
+- `pgbouncer_transactions_total` Total number of SQL transactions processed, for each database.
+- `pgbouncer_queries_total` Total number of SQL queries processed, for each database.
+- `pgbouncer_bytes_total` Total volume of network traffic processed by pgbouncer in each direction, in bytes.
+- `pgbouncer_spent_seconds_total` Total number of time spent by pgbouncer when connected to PostgreSQL executing queries or processing transactions, in seconds.
+
+---
+
 #### CPU
 - `node_cpu_guest_seconds_total` Seconds the CPUs spent in guests (VMs) for each mode.
 - `node_cpu_seconds_all_total` Seconds the CPUs spent in all modes.
@@ -263,15 +279,3 @@ NOTE: real number of metrics depends on kernel version and content of `/proc/mem
 - `node_context_switches_total` Total number of context switches.
 - `node_forks_total` Total number of forks.
 - `node_boot_time_seconds` Node boot time, in unixtime.
-
-#### Pgbouncer
-- `pgbouncer_pool_connections_in_flight` The total number of connections established by each state.
-- `pgbouncer_pool_max_wait_seconds` Total time the first (oldest) client in the queue has waited, in seconds.
-- `pgbouncer_client_connections_in_flight` The total number of client connections established by source address.
-- `pgbouncer_service_database_pool_size` Maximum size of pools for the database.
-- `pgbouncer_service_database_settings_info` Labeled information about Pgbouncer's per-database configuration settings.
-- `pgbouncer_service_settings_info` Labeled information about Pgbouncer configuration settings.
-- `pgbouncer_transactions_total` Total number of SQL transactions processed, for each database.
-- `pgbouncer_queries_total` Total number of SQL queries processed, for each database.
-- `pgbouncer_bytes_total` Total volume of network traffic processed by pgbouncer in each direction, in bytes.
-- `pgbouncer_spent_seconds_total` Total number of time spent by pgbouncer when connected to PostgreSQL executing queries or processing transactions, in seconds.
