@@ -86,10 +86,10 @@ In this example we connect to Pgbouncer built-in database and ask its version.
 
 ### Install pgSCV
 
-Download the `deb` package and install it using `dpkg` utility. In this tutorial, v0.4.23 is used, check out the latest version in [releases](https://github.com/weaponry/pgscv/releases) page.
+Download the `deb` package and install it using `dpkg` utility. In this tutorial, v0.5.0 is used, check out the latest version in [releases](https://github.com/weaponry/pgscv/releases) page.
 ```
-wget https://github.com/weaponry/pgscv/releases/download/v0.4.23/pgscv_0.4.23_linux_amd64.tar.gz
-tar xvzf pgscv_0.4.23_linux_amd64.tar.gz
+wget https://github.com/weaponry/pgscv/releases/download/v0.5.0/pgscv_0.5.0_linux_amd64.tar.gz
+tar xvzf pgscv_0.5.0_linux_amd64.tar.gz
 sudo cp pgscv /usr/bin/pgscv
 ```
 
