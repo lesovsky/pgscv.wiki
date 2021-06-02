@@ -1,5 +1,7 @@
 ### Setting up filters
 
+**IMPORTANT: this feature is obsoleted and will be replaced in next release by global filters supported by all collectors.**
+
 **TLDR:** Setting up the filters to disable collecting specific kind of metrics.
 
 Sometimes you need to limit collecting metrics by specific labels. Simple example is limiting collecting of block devices metrics by device names - the monitored system might have a lot of virtual block devices and almost all metrics about them might be not needed at all.
