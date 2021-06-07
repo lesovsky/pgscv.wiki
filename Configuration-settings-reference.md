@@ -144,7 +144,7 @@ It is possible to use expanded syntax and specify more than one connection strin
 
 Where `<SERVICE_ID>` is alpha-numeric value used as value for `service_id` label of exposed metrics.
 
-It is recommended to use common env. variables [syntax](https://pubs.opengroup.org/onlinepubs/009695299/basedefs/xbd_chap08.html):
+It is recommended to use common env. variables [syntax](https://pubs.opengroup.org/onlinepubs/9699919799):
 uppercase letters, digits, and the '_' (underscore). For more fine-grained `service_id` naming use YAML configuration.
 
 Important note: *Make sure values used as a `SERVICE_ID` are unique across all used environment variables.*
