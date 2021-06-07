@@ -130,8 +130,8 @@ collectors:
 
 #### Configuring connection settings using environment variables.
 Connecting to network services (Postgres or Pgbouncer) is possible without YAML configuration, using environment variables only:
-- `POSTGRES_DSN` used for defining connection string used for connecting to Postgres services.
-- `DATABASE_DSN` used for defining connection string used for connecting to Postgres services. This is an alias for `POSTGRES_DSN`, which allows to use an environment variable shared across several applications. 
+- `POSTGRES_DSN` is used for defining connection string used for connecting to Postgres services.
+- `DATABASE_DSN` is used for defining connection string used for connecting to Postgres services. This is an alias for `POSTGRES_DSN`, which allows to use an environment variable shared across several applications. 
 - `PGBOUNCER_DSN` is used for defining connection string used for connecting to Pgbouncer services.
 
 It is possible to use expanded syntax and specify more than one connection strings:
