@@ -11,6 +11,7 @@ Index of content:
 - [Miscellaneous collectors](#miscellaneous-collectors)
 
 ### System collectors
+System collectors collects metrics only from local system where pgSCV is running.
 
 | Collector | Datasource | Description |
 | --- | --- | --- |
@@ -24,6 +25,8 @@ Index of content:
 | system/sysconfig | `/proc/sys`, `/sys/devices/system` | system config
 
 ### PostgreSQL collectors
+Some of PostgreSQL collectors have specific requirements such as PostgreSQL version or configuration settings. If requirements are not satisfied, collector will not collect metrics. See availability notes.   
+
 | Collector | Datasource | Description | Availability |
 | --- | --- | --- | --- |
 | postgres/activity | `pg_stat_activity` | current activity stats | |
