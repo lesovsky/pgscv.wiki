@@ -139,6 +139,7 @@ It is possible to use expanded syntax and specify more than one connection strin
 - `POSTGRES_DSN_<SERVICE_ID>`
 - `DATABASE_DSN<SERVICE_ID>`
 - `DATABASE_DSN_<SERVICE_ID>`
+- `PGBOUNCER_DSN<SERVICE_ID>`
 - `PGBOUNCER_DSN_<SERVICE_ID>`
 
 Where `<SERVICE_ID>` is alpha-numeric value used as value for `service_id` label of exposed metrics.
