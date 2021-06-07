@@ -1,34 +1,38 @@
 ### Configuration settings reference.
 
-pgSCV configuration settings are defined in YAML configuration file. It is recommended to store configuration in `/etc/pgscv.yaml`. Location of the configuration file could be specified
-at startup using `--config-file` option. pgSCV can run without configuration file, in this case default values will be
-used.
+**IMPORTANT NOTES**:
+- Support of environment variables merged into master, but not released yet. It is planned for 0.9.0 release.
 
-- **listen_address**: network address and port where the application should listen on. Default value: `127.0.0.1:9890`.
+pgSCV configuration settings can be defined using YAML configuration file or environment variables.
+- Location of the configuration file could be specified at startup using `--config-file` option. It is recommended to store configuration in `/etc/pgscv.yaml`.
+- When configuration file is not specified, pgSCV is looking for configuration settings in environment variables.
+- If no environment variables found, pgSCV runs with default settings.
+
+- **listen_address**: network address and port where the application should listen on. Environment variable: `PGSCV_LISTEN_ADDRESS`. Default value: `127.0.0.1:9890`.
 
 
-- **autoupdate**: controls tracking new versions and auto-update procedure. Default value: "off" (disabled). Valid values are:
+- **autoupdate**: controls tracking new versions and auto-update procedure. Environment variable: `PGSCV_AUTOUPDATE`. Default value: "off" (disabled). Valid values are:
     - *off* - auto-update is disabled
     - *devel* - auto-update allowed for release candidates (not recommended)
     - *stable* - auto-update allowed only for stable releases (recommended)
 
 
-- **no_track_mode**: controls tracking of sensitive information, such as query texts. Default value: false (disabled).
+- **no_track_mode**: controls tracking of sensitive information, such as query texts. Environment variable: `PGSCV_NO_TRACK_MODE`. Default value: false (disabled).
 
 
-- **send_metrics_url**: URL of the remote service where collected metrics should be sent. Default value: "" (disabled).
+- **send_metrics_url**: URL of the remote service where collected metrics should be sent. Environment variable: `PGSCV_SEND_METRICS_URL`. Default value: "" (disabled).
 
 
-- **api_key**: API key for accessing to Weaponry service. Default value: "". *only for Weaponry users.*
+- **api_key**: API key for accessing to Weaponry service. Environment variable: `PGSCV_API_KEY`. Default value: "". *only for Weaponry users.*
 
 
-- **services**: dictionary of services to which pgSCV should connect and monitor. Defining `services` automatically disables
+- **services**: dictionary of services to which pgSCV should connect and monitor. Environment variable: see [here](#configuring-connection-settings-using-environment-variables) for details. Defining `services` automatically disables
   auto-discovery. Empty by default, looking for services using auto-discovery. See [example](#yaml-configuration-file-example) for details.
     - **service_type**: type of the service, must be one of `postgres`, `pgbouncer`.
     - **conninfo**: connection string or DSN for connecting to service.
 
 
-- **defaults**: default requisites for connecting to auto-discovered services.
+- **defaults**: default requisites for connecting to auto-discovered services (no environment variables supported):
     - **postgres_dbname**: database name for connecting to services which are identified as Postgres. Default value: "postgres".
     - **postgres_username**: username for connecting to services which are identified as Postgres. Default value: "pgscv".
     - **postgres_password**: password for connecting to services which are identified as Postgres. Default value: "".
@@ -37,11 +41,11 @@ used.
     - **pgbouncer_password**: password for connecting to services which are identified as Pgbouncer. Default value: "".
 
 
-- **databases**: regular expression which defines databases from which builtin metrics should be collected. This option is not propagated on user-defined metrics specified in `collector` settings.
+- **databases**: regular expression which defines databases from which builtin metrics should be collected. Environment variable: `PGSCV_DATABASES`. This option is not propagated on user-defined metrics specified in `collector` settings.
 
 
 - **filters**: per-collector filtering rules for including or excluding specific collector objects. Exclude rules has
-  higher priority over include rules.
+  higher priority over include rules. No environment variables supported.
     - **collector_name/label_name**: exact name of [collector](https://github.com/weaponry/pgscv/wiki/Collectors).
         - **include**: regexp string for including objects.
         - **exclude**: regexp string for excluding objects. Has higher priority over `include`.
@@ -52,10 +56,10 @@ used.
     - **filesystem/fstype**: include: `^(ext3|ext4|xfs|btrfs)$`
 
 
-- **disable_collectors**: list of [collectors](https://github.com/weaponry/pgscv/wiki/Collectors) which should be disabled. Default value: [] (all collectors are enabled).
+- **disable_collectors**: list of [collectors](https://github.com/weaponry/pgscv/wiki/Collectors) which should be disabled. No environment variables supported. Default value: [] (all collectors are enabled).
 
 
-- **collectors**: per-collectors settings. Each entry is a name of collector. Main purpose of collectors is configuring user-defined metrics.
+- **collectors**: per-collectors settings. Each entry is a name of collector. Main purpose of collectors is configuring user-defined metrics. No environment variables supported.
     - **subsystems**: per-subsystems settings. Each entry defines exact subsystem.
         - **databases**: defines regular expression for databases where user-defined metrics of this subsystem should be collected
         - **query**: defines query used for getting metrics data
@@ -122,4 +126,27 @@ collectors:
             usage: COUNTER
             value: maxwritten_clean
             description: "Total number of times bgwriter have to be paused."
+```
+
+#### Configuring connection settings using environment variables.
+Connecting to network services (Postgres or Pgbouncer) is possible without YAML configuration, using environment variables only:
+- `POSTGRES_DSN` used for defining connection string used for connecting to Postgres services.
+- `PGBOUNCER_DSN` is used for defining connection string used for connecting to Pgbouncer services.
+
+It is possible to use expanded syntax and specify more than one connection strings:
+- `POSTGRES_DSN<SERVICE_ID>`
+- `POSTGRES_DSN_<SERVICE_ID>`
+- `PGBOUNCER_DSN_<SERVICE_ID>`
+
+Where `<SERVICE_ID>` is alpha-numeric value which is used as value for `service_id` label of exposed metrics. 
+It is recommended to use common env. variables [syntax](https://pubs.opengroup.org/onlinepubs/009695299/basedefs/xbd_chap08.html):
+uppercase letters, digits, and the '_' (underscore). For more fine-grained `service_id` naming use YAML configuration. 
+
+Examples:
+```
+$ POSTGRES_DSN="postgresql://postgres:secretpassword@example.org:5432/postgres" pgscv
+
+$ PGBOUNCER_DSN="postgresql://postgres:secretpassword@example.org:6432/pgbouncer" pgscv
+
+$ POSTGRES_DSN_SRV1="postgresql://postgres:secretpassword@example1.org:5432/postgres" POSTGRES_DSN_SRV2="postgresql://postgres:secretpassword@example2.org:5432/postgres" pgscv
 ```
