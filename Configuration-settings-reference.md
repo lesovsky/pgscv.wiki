@@ -131,22 +131,32 @@ collectors:
 #### Configuring connection settings using environment variables.
 Connecting to network services (Postgres or Pgbouncer) is possible without YAML configuration, using environment variables only:
 - `POSTGRES_DSN` used for defining connection string used for connecting to Postgres services.
+- `DATABASE_DSN` used for defining connection string used for connecting to Postgres services. This is an alias for `POSTGRES_DSN`, which allows to use an environment variable shared across several applications. 
 - `PGBOUNCER_DSN` is used for defining connection string used for connecting to Pgbouncer services.
 
 It is possible to use expanded syntax and specify more than one connection strings:
 - `POSTGRES_DSN<SERVICE_ID>`
 - `POSTGRES_DSN_<SERVICE_ID>`
+- `DATABASE_DSN<SERVICE_ID>`
+- `DATABASE_DSN_<SERVICE_ID>`
 - `PGBOUNCER_DSN_<SERVICE_ID>`
 
-Where `<SERVICE_ID>` is alpha-numeric value which is used as value for `service_id` label of exposed metrics. 
+Where `<SERVICE_ID>` is alpha-numeric value used as value for `service_id` label of exposed metrics.
+
 It is recommended to use common env. variables [syntax](https://pubs.opengroup.org/onlinepubs/009695299/basedefs/xbd_chap08.html):
-uppercase letters, digits, and the '_' (underscore). For more fine-grained `service_id` naming use YAML configuration. 
+uppercase letters, digits, and the '_' (underscore). For more fine-grained `service_id` naming use YAML configuration.
+
+Important note: *Make sure values used as a `SERVICE_ID` are unique across all used environment variables.*
+
+Connection string could be specified in [libpq](https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-CONNSTRING) supported formats: as a keyword/value, or a connection URI string. 
 
 Examples:
 ```
-$ POSTGRES_DSN="postgresql://postgres:secretpassword@example.org:5432/postgres" pgscv
+$ DATABASE_DSN="host=127.0.0.1 port=5432 user=pgscv dbname=postgres" pgscv
 
-$ PGBOUNCER_DSN="postgresql://postgres:secretpassword@example.org:6432/pgbouncer" pgscv
+$ POSTGRES_DSN="postgresql://pgscv:secretpassword@example.org:5432/postgres" pgscv
 
-$ POSTGRES_DSN_SRV1="postgresql://postgres:secretpassword@example1.org:5432/postgres" POSTGRES_DSN_SRV2="postgresql://postgres:secretpassword@example2.org:5432/postgres" pgscv
+$ PGBOUNCER_DSN="postgresql://pgscv:secretpassword@example.org:6432/pgbouncer" pgscv
+
+$ POSTGRES_DSN_SRV1="postgresql://pgscv:secretpassword@example1.org:5432/postgres" POSTGRES_DSN_SRV2="postgresql://pgscv:secretpassword@example2.org:5432/postgres" pgscv
 ```
