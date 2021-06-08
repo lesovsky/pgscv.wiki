@@ -6,7 +6,7 @@ General recommendations:
 - disable collectors which require access to PostgreSQL data directories - `postgres/settings`, `postgres/storage`, `postgres/logs`.
 - setting up listening to allow network connection from other containers or hosts.
 
-Example below demonstrates a typical use case when a database and pgSCV are running in separate containers.
+An example below demonstrates a typical use case when a database and pgSCV are running in separate containers.
 
 1. Create `example` network.
 ```
@@ -17,7 +17,7 @@ docker network create example
    - Enable `pg_stat_statements`, it is optional.
    - Use `POSTGRES_HOST_AUTH_METHOD=trust` to disable authentication. Configuring security is out of the example's scope. 
 ```
-docker run -d --rm --name db -ti -e POSTGRES_HOST_AUTH_METHOD=trust --network example postgres:13 -c 'shared_preload_libraries=pg_stat_statements'
+docker run --rm --name db -ti -e POSTGRES_HOST_AUTH_METHOD=trust --network example postgres:13 -c 'shared_preload_libraries=pg_stat_statements'
 docker exec -ti db psql -U postgres -c 'CREATE EXTENSION pg_stat_statements'
 ```
 
@@ -26,7 +26,7 @@ docker exec -ti db psql -U postgres -c 'CREATE EXTENSION pg_stat_statements'
    - Disable some collectors with `PGSCV_DISABLE_COLLECTORS`.
    - Setup listen address with `PGSCV_LISTEN_ADDRESS`.
 ```
-docker run -d --rm --name pgscv -ti -e PGSCV_LISTEN_ADDRESS=0.0.0.0:9890 -e PGSCV_DISABLE_COLLECTORS="system,postgres/settings,postgres/storage,postgres/logs" -e DATABASE_DSN="postgresql://postgres@db/postgres" --network example weaponry/pgscv:latest
+docker run --rm --name pgscv -ti -e PGSCV_LISTEN_ADDRESS=0.0.0.0:9890 -e PGSCV_DISABLE_COLLECTORS="system,postgres/settings,postgres/storage,postgres/logs" -e DATABASE_DSN="postgresql://postgres@db/postgres" --network example weaponry/pgscv:latest
 ```
 
 4. Fetch metrics using `curl`.
