@@ -58,7 +58,7 @@ YAML settings:
     - **filesystem/fstype**: include: `^(ext3|ext4|xfs|btrfs)$`
 
 
-- **disable_collectors**: list of [collectors](https://github.com/weaponry/pgscv/wiki/Collectors) which should be disabled. No environment variables supported. Default value: [] (all collectors are enabled).
+- **disable_collectors**: list of [collectors](https://github.com/weaponry/pgscv/wiki/Collectors) which should be disabled. Environment variable: `PGSCV_DISABLE_COLLECTORS` - comma separated list of collectors. Default value: [] (all collectors are enabled).
 
 
 - **collectors**: per-collectors settings. Each entry is a name of collector. Main purpose of collectors is configuring user-defined metrics. No environment variables supported.
