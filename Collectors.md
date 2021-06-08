@@ -37,13 +37,13 @@ Some of PostgreSQL collectors have specific requirements such as PostgreSQL vers
 | postgres/indexes | `pg_stat_user_indexes`, `pg_statio_user_indexes` | indexes usage and IO stats
 | postgres/functions | `pg_stat_user_functions` | functions usage and timings stats | |
 | postgres/locks | `pg_locks` | current activity locks | |
-| postgres/logs | System paths | Postgres log messages |  \>= Postgres 10 |
+| postgres/logs | System paths | Postgres log messages |  \>= Postgres 10, logging_collector = on, access to local filesystem |
 | postgres/replication | `pg_stat_replication` | replication stats | |
 | postgres/replication_slots | `pg_replication_slots` | replication slots usage stats | |
-| postgres/statements | `pg_stat_statements` | executed statements stats | |
+| postgres/statements | `pg_stat_statements` | executed statements stats | enabled pg_stat_statements |
 | postgres/schemas | `pg_catalog.*` | databases' schemas stats from system catalog | \>= Postgres 9.5 |
 | postgres/settings | `pg_show_all_settings()` | current settings | |
-| postgres/storage | DATADIR paths | data files/directories usage stats | \>= Postgres 10 |
+| postgres/storage | DATADIR paths | data files/directories usage stats | \>= Postgres 10, access to local filesystem |
 | postgres/tables | `pg_stat_user_tables`, `pg_statio_user_tables` | tables usage and IO stats | |
 | postgres/custom |  | user-defined metrics based on SQL queries | |
 
