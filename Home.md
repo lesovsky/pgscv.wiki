@@ -5,8 +5,10 @@ This wiki is a collection of guides, tutorials, and other documents related to p
 #### Introduction
 - [Getting started](https://github.com/weaponry/pgscv/wiki/Getting-started)
 - [Configuration settings reference](https://github.com/weaponry/pgscv/wiki/Configuration-settings-reference)
+- [Running on Docker](https://github.com/weaponry/pgscv/wiki/Running-on-docker)
 - [Setup on Ubuntu 20.04 for Weaponry users](https://github.com/weaponry/pgscv/wiki/Setup-for-Weaponry-users)
 - [Setup on Ubuntu 20.04 for regular users](https://github.com/weaponry/pgscv/wiki/Setup-for-regular-users)
+
 
 #### Advanced
 - [Collectors](https://github.com/weaponry/pgscv/wiki/Collectors)
