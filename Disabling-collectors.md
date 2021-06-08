@@ -26,4 +26,4 @@ After editing YAML configuration, don't forget to restart pgSCV.
 PGSCV_DISABLE_COLLECTORS="system/loadaverage,system/cpu" pgscv 
 ```
 
-The full list of available collectors and their names could be found [here](https://github.com/weaponry/pgscv/blob/master/doc/collectors.md).
+The full list of available collectors and their names could be found [here](https://github.com/weaponry/pgscv/wiki/Collectors).
