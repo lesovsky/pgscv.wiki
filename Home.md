@@ -2,6 +2,8 @@
 
 This wiki is a collection of guides, tutorials, and other documents related to pgSCV.
 
+Effective version: [v0.6.0](https://github.com/weaponry/pgscv/releases/tag/v0.6.0)
+
 #### Introduction
 - [Getting started](https://github.com/weaponry/pgscv/wiki/Getting-started)
 - [Configuration settings reference](https://github.com/weaponry/pgscv/wiki/Configuration-settings-reference)
