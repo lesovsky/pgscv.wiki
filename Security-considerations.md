@@ -31,3 +31,6 @@ postgres   ALL=(ALL:ALL) NOPASSWD: /usr/bin/systemctl restart pgscv.service
 ```
 
 If security policy restrict to run pgSCV with `root` or `sudo` privileges, auto-update should be disabled at `bootstrap` or in `pgscv.yaml`.
+
+**Metrics exposition**
+In case of running in public or untrusted networks, `/metrics` endpoint could be protected with Basic authentication and TLS encryption.

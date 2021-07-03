@@ -16,6 +16,7 @@ Effective version: [v0.6.0](https://github.com/weaponry/pgscv/releases/tag/v0.6.
 - [Collectors](https://github.com/weaponry/pgscv/wiki/Collectors)
 - [Builtin metrics](https://github.com/weaponry/pgscv/wiki/Builtin-metrics)
 - [Security considerations](https://github.com/weaponry/pgscv/wiki/Security-considerations)
+- [Setting up authentication and TLS](https://github.com/weaponry/pgscv/wiki/Setting-up-authentication)
 - [Troubleshooting](https://github.com/weaponry/pgscv/wiki/Troubleshooting)
 
 #### Features

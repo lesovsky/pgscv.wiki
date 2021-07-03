@@ -12,6 +12,12 @@ YAML settings:
 
 - **listen_address**: network address and port where the application should listen on. Environment variable: `PGSCV_LISTEN_ADDRESS`. Default value: `127.0.0.1:9890`.
 
+- **authentication**: enable basic authentication and TLS encryption. Disabled by default.
+    - **username**: authentication username. Environment variable: `PGSCV_AUTH_USERNAME`. Default value: "" (disabled).
+    - **password**: authentication password. Environment variable: `PGSCV_AUTH_PASSWORD`. Default value: "" (disabled).
+    - **keyfile**: path to file with the secret key in the PEM format. Environment variable: `PGSCV_AUTH_KEYFILE`. Default value: "" (disabled).
+    - **certfile**: path to file with the certificate in the PEM format. Environment variable: `PGSCV_AUTH_CERTFILE`. Default value: "" (disabled).
+
 
 - **autoupdate**: controls tracking new versions and auto-update procedure. Environment variable: `PGSCV_AUTOUPDATE`. Default value: "off" (disabled). Valid values are:
     - *off* - auto-update is disabled
@@ -78,6 +84,11 @@ YAML settings:
 Complete YAML configuration file example:
 ```
 listen_address: 127.0.0.1:9890
+authentication:
+  username: monitoring
+  password: supersecretpassword
+  keyfile: /etc/ssl/private/ssl-cert-snakeoil.key
+  certfile: /etc/ssl/certs/ssl-cert-snakeoil.pem
 autoupdate: off
 no_track_mode: false
 send_metrics_url: https://push.weaponry.io
@@ -95,15 +106,11 @@ defaults:
     pgbouncer_username: "monitoring"
     pgbouncer_password: "supersecret"
 databases: "^(a-z_)+_prod$"
-filters:
-  diskstats/device:
-    exclude: "^(ram|loop|fd|sr|(h|s|v|xv)d[a-z]|nvme\d+n\d+p)\d+$"
-  netdev/device:
-    exclude: "docker|virbr"
-  filesystem/fstype:
-    include: "^(ext3|ext4|xfs|btrfs)$"
 collectors:
   postgres/custom:
+    filters:
+      database:
+        exclude: "^(test|staging)_.+$"
     subsystems:
       activity:
         query: "select datname as database,xact_commit,xact_rollback,blks_read as read,blks_write as write from pg_stat_database"
@@ -135,6 +142,7 @@ Connecting to network services (Postgres or Pgbouncer) is possible without YAML 
 - `POSTGRES_DSN` is used for defining connection string used for connecting to Postgres services.
 - `DATABASE_DSN` is used for defining connection string used for connecting to Postgres services. This is an alias for `POSTGRES_DSN`, which allows to use an environment variable shared across several applications. 
 - `PGBOUNCER_DSN` is used for defining connection string used for connecting to Pgbouncer services.
+- `PATRONI_URL` is used for defining base connection URI used for connecting to Patroni services.
 
 It is possible to use expanded syntax and specify more than one connection strings:
 - `POSTGRES_DSN<SERVICE_ID>`

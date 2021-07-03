@@ -54,6 +54,11 @@ Some of PostgreSQL collectors have specific requirements such as PostgreSQL vers
 | pgbouncer/stats | `SHOW STATS` | general pgbouncer stats
 | pgbouncer/settings | `SHOW CONFIG` | current settings (including per-database settings)
 
+### Patroni collectors
+| Collector | Datasource | Description |
+| --- | --- | --- |
+| patroni/common | `/patroni`, `/history` | common operational information
+
 ### Miscellaneous collectors
 | Collector | Datasource | Description |
 | --- | --- | --- |
