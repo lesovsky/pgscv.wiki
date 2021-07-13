@@ -14,10 +14,10 @@ docker network create example
 ```
 
 2. Run `postgres` container.
-   - Enable `pg_stat_statements`, it is optional.
-   - Use `POSTGRES_HOST_AUTH_METHOD=trust` to disable authentication. Configuring security is out of the example's scope. 
+   - Enable `pg_stat_statements`, it is preferred (but not strict).
+   - Use `POSTGRES_PASSWORD=secret` to define password. 
 ```
-docker run -d --rm --name db -ti -e POSTGRES_HOST_AUTH_METHOD=trust --network example postgres:13 -c 'shared_preload_libraries=pg_stat_statements'
+docker run -d --rm --name db -ti -e POSTGRES_PASSWORD=secret --network example postgres:13 -c 'shared_preload_libraries=pg_stat_statements'
 docker exec -ti db psql -U postgres -c 'CREATE EXTENSION pg_stat_statements'
 ```
 
@@ -28,7 +28,7 @@ docker exec -ti db psql -U postgres -c 'CREATE EXTENSION pg_stat_statements'
    - Expose port 9890.
    - Don't detach, it's better to see logs if something goes wrong.
 ```
-docker run --rm --name pgscv -ti -e PGSCV_LISTEN_ADDRESS=0.0.0.0:9890 -e PGSCV_DISABLE_COLLECTORS=system -e DATABASE_DSN="postgresql://postgres@db/postgres" -p 9890:9890 --network example weaponry/pgscv:latest
+docker run --rm --name pgscv -ti -e PGSCV_LISTEN_ADDRESS=0.0.0.0:9890 -e PGSCV_DISABLE_COLLECTORS=system -e DATABASE_DSN="postgresql://postgres:secret@db/postgres" -p 9890:9890 --network example weaponry/pgscv:latest
 ```
 
 4. Open the second terminal and fetch metrics using `curl`.
