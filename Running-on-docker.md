@@ -28,7 +28,7 @@ docker exec -ti db psql -U postgres -c 'CREATE EXTENSION pg_stat_statements'
    - Expose port 9890.
    - Don't detach, it's better to see logs if something goes wrong.
 ```
-docker run --rm --name pgscv -ti -e PGSCV_LISTEN_ADDRESS=0.0.0.0:9890 -e PGSCV_DISABLE_COLLECTORS="system" -e DATABASE_DSN="postgresql://postgres@db/postgres" -p 9890:9890 --network example weaponry/pgscv:latest
+docker run --rm --name pgscv -ti -e PGSCV_LISTEN_ADDRESS=0.0.0.0:9890 -e PGSCV_DISABLE_COLLECTORS=system -e DATABASE_DSN="postgresql://postgres@db/postgres" -p 9890:9890 --network example weaponry/pgscv:latest
 ```
 
 4. Open the second terminal and fetch metrics using `curl`.
