@@ -45,6 +45,7 @@ Some of PostgreSQL collectors have specific requirements such as PostgreSQL vers
 | postgres/settings | `pg_show_all_settings()` | current settings | |
 | postgres/storage | DATADIR paths | data files/directories usage stats | \>= Postgres 10, access to local filesystem |
 | postgres/tables | `pg_stat_user_tables`, `pg_statio_user_tables` | tables usage and IO stats | |
+| postgres/wal | `pg_stat_wal`, `WAL` functions | WAL usage (records, FPIs, bytes) | |
 | postgres/custom |  | user-defined metrics based on SQL queries | |
 
 ### Pgbouncer collectors
