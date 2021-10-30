@@ -143,8 +143,10 @@ Basically, the same list could be requested from pgSCV `/metrics` endpoint.
 - `postgres_table_idx_scan_total` Total number of index scans initiated on this table.
 - `postgres_table_idx_tup_fetch_total` Total number of live rows fetched by index scans.
 - `postgres_table_io_blocks_total` Total number of table's blocks processed.
-- `postgres_table_last_analyze_seconds` Total time since table was analyzed manually or automatically, in seconds.
-- `postgres_table_last_vacuum_seconds` Total time since table was vacuumed manually or automatically (not counting VACUUM FULL), in seconds.
+- `postgres_table_since_last_analyze_seconds_total` Total time since table was analyzed manually or automatically, in seconds. DEPRECATED in favor `postgres_table_last_analyze_time`.
+- `postgres_table_since_last_vacuum_seconds_total` Total time since table was vacuumed manually or automatically (not counting VACUUM FULL), in seconds. DEPRECATED in favor `postgres_table_last_vacuum_time`.
+- `postgres_table_last_vacuum_time` Time of last vacuum or autovacuum has been done (not counting VACUUM FULL), in unixtime.  
+- `postgres_table_last_analyze_time` Time of last analyze or autoanalyze has been done, in unixtime.
 - `postgres_table_maintenance_total` Total number of times this table has been maintained by each type of maintenance operation.
 - `postgres_table_seq_scan_total` The total number of sequential scans have been done.
 - `postgres_table_seq_tup_read_total` The total number of tuples have been read by sequential scans.
